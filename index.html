@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калантаєвський Володимир — сайт-візитка</title>
+<style>
+  :root {
+    --paper: #f3f6fa;
+    --grid: #d5dfec;
+    --ink: #14213d;
+    --muted: #4b5a75;
+    --accent: #2447c9;
+    --card: #ffffff;
+    --font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --font-head: Georgia, "Times New Roman", serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0f1626;
+      --grid: #1d2a44;
+      --ink: #e8eefc;
+      --muted: #a2b0cc;
+      --accent: #8fa9ff;
+      --card: #16203a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    line-height: 1.6;
+    color: var(--ink);
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  a { color: var(--accent); }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  header, main, footer { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+
+  header { padding-top: 56px; display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+  .photo { width: 132px; height: 132px; border-radius: 50%; flex: none; border: 3px solid var(--ink); background: var(--card); }
+  h1 { font-family: var(--font-head); font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; margin: 0 0 8px; }
+  .role { margin: 0; color: var(--muted); font-size: 1.1rem; }
+
+  /* Секції з'єднані лінією, як блоки на блок-схемі */
+  main { padding-top: 40px; padding-bottom: 24px; border-left: 0; }
+  .flow { position: relative; margin-left: 12px; padding-left: 28px; border-left: 3px solid var(--ink); }
+  section { position: relative; background: var(--card); border: 2px solid var(--ink); padding: 20px 24px; margin-bottom: 32px; }
+  section::before {
+    content: ""; position: absolute; left: -38px; top: 28px; width: 28px; border-top: 3px solid var(--ink);
+  }
+  h2 { font-family: var(--font-head); font-size: 1.5rem; margin: 0 0 10px; }
+  p { margin: 0 0 8px; max-width: 62ch; }
+
+  .skills { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .skills li { border: 2px solid var(--accent); color: var(--accent); padding: 2px 12px; font-weight: 600; }
+
+  .contacts { list-style: none; padding: 0; margin: 0; }
+  .contacts li { padding: 6px 0; border-bottom: 1px dashed var(--grid); }
+  .contacts li:last-child { border-bottom: 0; }
+  .contacts b { display: inline-block; min-width: 110px; }
+
+  footer { padding-bottom: 40px; color: var(--muted); font-size: 0.9rem; }
+
+  @media (max-width: 520px) {
+    .flow { margin-left: 4px; padding-left: 18px; }
+    section::before { left: -21px; width: 18px; }
+    section { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <svg class="photo" viewBox="0 0 132 132" role="img" aria-label="Місце для фото">
+    <circle cx="66" cy="50" r="22" fill="#2447c9"/>
+    <path d="M22 118c4-28 22-40 44-40s40 12 44 40z" fill="#2447c9"/>
+  </svg>
+  <div>
+    <h1>Калантаєвський Володимир</h1>
+    <p class="role">Студент, група 90</p>
+  </div>
+</header>
+
+<main>
+  <div class="flow">
+    <section id="about">
+      <h2>Про мене</h2>
+      <p>Вивчаю основи алгоритмів: складаю блок-схеми, працюю з масивами, рядками, функціями та процедурами. Цікавлюся веброзробкою і хочу навчитися швидко створювати сайти, у тому числі за допомогою штучного інтелекту.</p>
+    </section>
+
+    <section id="skills">
+      <h2>Навички</h2>
+      <ul class="skills">
+        <li>Блок-схеми</li>
+        <li>Масиви</li>
+        <li>Функції та процедури</li>
+        <li>HTML</li>
+        <li>CSS</li>
+      </ul>
+    </section>
+
+    <section id="contacts">
+      <h2>Контакти</h2>
+      <ul class="contacts">
+        <li><b>Пошта</b> <a href="mailto:email@example.com">email@example.com</a></li>
+        <li><b>Телефон</b> <a href="tel:+380000000000">+38 000 000 00 00</a></li>
+        <li><b>Telegram</b> <a href="https://t.me/username">@username</a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <p>© 2026 Калантаєвський Володимир. Лабораторна робота №21.</p>
+</footer>
+
+</body>
+</html>
